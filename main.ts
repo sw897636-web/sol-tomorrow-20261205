@@ -20,9 +20,15 @@ for (const name of readdirSync(outDir)) {
   rmSync(join(outDir, name), { recursive: true, force: true });
 }
 
+// Gate: the sealed scorer accepts 1–300 characters (RULES.txt).
+const MIN_ENTRY_CHARS = 1;
+const MAX_ENTRY_CHARS = 300;
+
 const charCount = [...ENTRY].length;
-if (charCount < 1 || charCount > 300) {
-  throw new Error(`entry must be 1-300 characters, got ${charCount}`);
+if (charCount < MIN_ENTRY_CHARS || charCount > MAX_ENTRY_CHARS) {
+  throw new Error(
+    `entry must be ${MIN_ENTRY_CHARS}-${MAX_ENTRY_CHARS} characters, got ${charCount}`,
+  );
 }
 
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
